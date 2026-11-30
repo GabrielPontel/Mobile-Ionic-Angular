@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:3000
+
+### 1. Criar livro (POST /livros) -> 201
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+"titulo": "teste",
+"autor": "Robert C. Martin",
+"anoPublicacao": 2008,
+"preco": 89.90
+}
+
+### 2. Listar livros (GET /livros) -> 200
+GET {{baseUrl}}/livros
+
+### 3. Buscar por id (GET /livros/1) -> 200
+
+GET {{baseUrl}}/livros/1
+
+### 4. Atualizar somente o preço (PATCH /livros/1) -> 200
+PATCH {{baseUrl}}/livros/1
+Content-Type: application/json
+
+{
+"preco": 79.90
+}
+
+### 5. Remover (DELETE /livros/1) -> 204
+DELETE {{baseUrl}}/livros/1
+
+###6. filtrar por titulo
+
+GET  {{baseUrl}}/livros/find?titulo=te
+
+###6. filtrar por autor
+
+GET  {{baseUrl}}/livros/find?autor=Rober
